@@ -21,16 +21,14 @@ pipeline {
     } 
     stage('IaC Scan') { 
         steps { 
-            script {
-                sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' 
-            }
+            sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' 
         } 
     } 
     stage('Plan')     { 
         steps { 
             dir('lab4-iac') { 
                 script { 
-                    def destroyFlag = params.ACTION == 'destroy' ? '-destroy' 
+                    def destroyFlag = params.ACTION == 'destroy' ? '-destroy' : ''
                     sh "terraform plan -input=false ${destroyFlag} -out tf.plan" 
                 } 
             } 
